@@ -48,4 +48,13 @@ public class FacturaService {
     public Optional<Factura> buscarPorNombreVendedorNamed(String nombreVendedor) {
         return this.facturaRepository.readByVendedorNamed(nombreVendedor);
     }
+
+    // Named Native
+    public Optional<Factura> buscarPorNumeroFacturaNamedNative(String numeroFactura) {
+        return this.facturaRepository.readByNumeroFacturaNamedNative(numeroFactura);
+    }
+
+    public Optional<Factura> buscarPorNombreVendedorNamedNative(String nombreVendedor) {
+        return this.facturaRepository.readByVendedorNamedNative(nombreVendedor);
+    }
 }

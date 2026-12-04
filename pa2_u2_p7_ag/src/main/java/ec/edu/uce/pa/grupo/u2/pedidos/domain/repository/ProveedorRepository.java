@@ -23,4 +23,9 @@ public interface ProveedorRepository {
     public Optional<Proveedor> readByNombreEmpresaNamed(String nombreEmpresa);
 
     public Optional<Proveedor> readByCiudadNamed(String ciudad);
+
+    // Named Native
+    public Optional<Proveedor> readByNombreEmpresaNamedNative(String nombreEmpresa);
+
+    public Optional<Proveedor> readByCiudadNamedNative(String ciudad);
 }

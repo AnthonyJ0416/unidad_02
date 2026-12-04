@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
@@ -13,6 +15,10 @@ import jakarta.persistence.Table;
 @NamedQueries({
         @NamedQuery(name = "Factura.buscarPorNumeroFactura", query = "SELECT f FROM Factura f WHERE f.numeroFactura = :numeroFactura"),
         @NamedQuery(name = "Factura.buscarPorNombreVendedor", query = "SELECT f FROM Factura f WHERE f.nombreVendedor = :nombreVendedor")
+})
+@NamedNativeQueries({
+        @NamedNativeQuery(name = "Factura.buscarPorNumeroFacturaNamedNative", query = "SELECT * FROM facturas f WHERE f.fact_numFactura = :numeroFactura", resultClass = Factura.class),
+        @NamedNativeQuery(name = "Factura.buscarPorNombreVendedorNamedNative", query = "SELECT * FROM facturas f WHERE f.fact_nombreVendedor = :nombreVendedor", resultClass = Factura.class)
 })
 @Entity
 @Table(name = "facturas")

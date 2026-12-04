@@ -23,4 +23,9 @@ public interface CajaRepository {
     public Optional<Caja> readByNumeroNamed(String numero);
 
     public Optional<Caja> readByEstadoNamed(boolean isAbierta);
+
+    // Named Native
+    public Optional<Caja> readByNumeroNamedNative(String numero);
+
+    public Optional<Caja> readByEstadoNamedNative(boolean isAbierta);
 }

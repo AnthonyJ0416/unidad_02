@@ -23,4 +23,9 @@ public interface FacturaRepository {
     public Optional<Factura> readByNumeroFacturaNamed(String numeroFactura);
 
     public Optional<Factura> readByVendedorNamed(String nombreVendedor);
+
+    // Named Native
+    public Optional<Factura> readByNumeroFacturaNamedNative(String numeroFactura);
+
+    public Optional<Factura> readByVendedorNamedNative(String nombreVendedor);
 }

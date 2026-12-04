@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
@@ -13,6 +15,10 @@ import jakarta.persistence.Table;
 @NamedQueries({
         @NamedQuery(name = "Proveedor.buscarPorNombreEmpresa", query = "SELECT p FROM Proveedor p WHERE p.nombreEmpresa = :nombreEmpresa"),
         @NamedQuery(name = "Proveedor.buscarPorCiudad", query = "SELECT p FROM Proveedor p WHERE p.ciudad = :ciudad")
+})
+@NamedNativeQueries({
+        @NamedNativeQuery(name = "Proveedor.buscarPorNombreEmpresaNamedNative", query = "SELECT * FROM proveedores p WHERE p.prove_nombreEmpresa = :nombreEmpresa", resultClass = Proveedor.class),
+        @NamedNativeQuery(name = "Proveedor.buscarPorCiudadNamedNative", query = "SELECT * FROM proveedores p WHERE p.prove_ciudad = :ciudad", resultClass = Proveedor.class)
 })
 @Entity
 @Table(name = "proveedores")

@@ -48,4 +48,13 @@ public class CajaService {
     public Optional<Caja> buscarPorEstadoNamed(boolean isAbierta) {
         return this.cajaRepository.readByEstadoNamed(isAbierta);
     }
+
+    // Named Native
+    public Optional<Caja> buscarPorNumeroNamedNative(String numero) {
+        return this.cajaRepository.readByNumeroNamedNative(numero);
+    }
+
+    public Optional<Caja> buscarPorEstadoNamedNative(boolean isAbierta) {
+        return this.cajaRepository.readByEstadoNamedNative(isAbierta);
+    }
 }

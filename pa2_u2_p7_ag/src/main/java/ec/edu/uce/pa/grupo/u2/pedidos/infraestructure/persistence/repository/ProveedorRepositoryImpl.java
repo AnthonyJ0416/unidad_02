@@ -77,4 +77,27 @@ public class ProveedorRepositoryImpl implements ProveedorRepository {
         }
         return Optional.ofNullable(proveedor);
     }
+
+    // Named Native
+    @Override
+    public Optional<Proveedor> readByNombreEmpresaNamedNative(String nombreEmpresa) {
+        TypedQuery<Proveedor> myQuery = this.entityManager.createNamedQuery("Proveedor.buscarPorNombreEmpresaNamedNative", Proveedor.class);
+        myQuery.setParameter("nombreEmpresa", nombreEmpresa);
+        Proveedor proveedor = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            proveedor = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(proveedor);
+    }
+
+    @Override
+    public Optional<Proveedor> readByCiudadNamedNative(String ciudad) {
+        TypedQuery<Proveedor> myQuery = this.entityManager.createNamedQuery("Proveedor.buscarPorCiudadNamedNative", Proveedor.class);
+        myQuery.setParameter("ciudad", ciudad);
+        Proveedor proveedor = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            proveedor = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(proveedor);
+    }
 }

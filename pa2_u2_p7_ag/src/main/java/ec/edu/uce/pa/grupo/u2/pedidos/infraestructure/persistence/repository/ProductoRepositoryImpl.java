@@ -77,4 +77,27 @@ public class ProductoRepositoryImpl implements ProductoRepository {
         }
         return Optional.ofNullable(producto);
     }
+
+    // Named Native
+    @Override
+    public Optional<Producto> readByNombreNamedNative(String nombre) {
+        TypedQuery<Producto> myQuery = this.entityManager.createNamedQuery("Producto.buscarPorNombreNamedNative", Producto.class);
+        myQuery.setParameter("nombre", nombre);
+        Producto producto = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            producto = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public Optional<Producto> readByDescNamedNative(String descripcion) {
+        TypedQuery<Producto> myQuery = this.entityManager.createNamedQuery("Producto.buscarPorDescripcionNamedNative", Producto.class);
+        myQuery.setParameter("descripcion", descripcion);
+        Producto producto = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            producto = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
 }

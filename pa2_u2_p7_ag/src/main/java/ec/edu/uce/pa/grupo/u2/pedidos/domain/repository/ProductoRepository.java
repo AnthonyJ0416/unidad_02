@@ -23,4 +23,9 @@ public interface ProductoRepository {
     public Optional<Producto> readByNombreNamed(String nombre);
 
     public Optional<Producto> readByDescNamed(String descripcion);
+
+    // Named Native
+    public Optional<Producto> readByNombreNamedNative(String nombre);
+
+    public Optional<Producto> readByDescNamedNative(String descripcion);
 }

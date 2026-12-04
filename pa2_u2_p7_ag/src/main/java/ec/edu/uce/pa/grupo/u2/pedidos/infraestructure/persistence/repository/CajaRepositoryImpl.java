@@ -77,4 +77,27 @@ public class CajaRepositoryImpl implements CajaRepository {
         }
         return Optional.ofNullable(caja);
     }
+
+    // Named Native
+    @Override
+    public Optional<Caja> readByNumeroNamedNative(String numero) {
+        TypedQuery<Caja> myQuery = this.entityManager.createNamedQuery("Caja.buscarPorNumeroNamedNative", Caja.class);
+        myQuery.setParameter("numero", numero);
+        Caja caja = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            caja = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(caja);
+    }
+
+    @Override
+    public Optional<Caja> readByEstadoNamedNative(boolean isAbierta) {
+        TypedQuery<Caja> myQuery = this.entityManager.createNamedQuery("Caja.buscarPorEstadoNamedNative", Caja.class);
+        myQuery.setParameter("isAbierta", isAbierta);
+        Caja caja = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            caja = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(caja);
+    }
 }

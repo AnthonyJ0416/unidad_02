@@ -48,4 +48,13 @@ public class ProductoService {
     public Optional<Producto> buscarPorDescripcionNamed(String descripcion) {
         return this.productoRepository.readByDescNamed(descripcion);
     }
+
+    // Named Native
+    public Optional<Producto> buscarPorNombreNamedNative(String nombre) {
+        return this.productoRepository.readByNombreNamedNative(nombre);
+    }
+
+    public Optional<Producto> buscarPorDescripcionNamedNative(String descripcion) {
+        return this.productoRepository.readByDescNamedNative(descripcion);
+    }
 }
