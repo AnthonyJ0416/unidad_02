@@ -6,19 +6,21 @@ import java.util.Optional;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 
 public interface ProductoRepository {
-    void create(Producto producto);
 
-    Optional<Producto> read(Integer id);
+    public void create(Producto producto);
 
-    Optional<Producto> readByNombre(String nombre);
+    public Optional<Producto> read(Integer id);
 
-    List<Producto> readAll();
+    public void update(Producto producto);
 
-    void update(Producto producto);
+    public void delete(Integer id);
 
-    void delete(Integer id);
+    public Optional<Producto> readByNombre(String nombre);
 
-    Optional<Producto> readByNombreNative(String nombre);
+    public List<Producto> readAll();
 
-    List<Producto> buscarTodosNative();
+    // Named
+    public Optional<Producto> readByNombreNamed(String nombre);
+
+    public Optional<Producto> readByDescNamed(String descripcion);
 }

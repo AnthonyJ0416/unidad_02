@@ -8,7 +8,6 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -29,21 +28,6 @@ public class ProductoRepositoryImpl implements ProductoRepository {
     }
 
     @Override
-    public Optional<Producto> readByNombre(String nombre) {
-        TypedQuery<Producto> query = this.entityManager
-                .createQuery("SELECT p FROM Producto p WHERE p.nombre = :nombre", Producto.class);
-        query.setParameter("nombre", nombre);
-        return query.getResultStream().findFirst();
-    }
-
-    @Override
-    public List<Producto> readAll() {
-        TypedQuery<Producto> query = this.entityManager
-                .createQuery("SELECT p FROM Producto p", Producto.class);
-        return query.getResultList();
-    }
-
-    @Override
     public void update(Producto producto) {
         this.entityManager.merge(producto);
     }
@@ -54,17 +38,43 @@ public class ProductoRepositoryImpl implements ProductoRepository {
     }
 
     @Override
-    public Optional<Producto> readByNombreNative(String nombre) {
-        Query myQuery = this.entityManager.createNativeQuery(
-                "SELECT * FROM productos p WHERE p.prod_nombre = :nombre", Producto.class);
-        myQuery.setParameter("nombre", nombre);
-        return myQuery.getResultStream().findFirst();
+    public Optional<Producto> readByNombre(String nombre) {
+        TypedQuery<Producto> query = this.entityManager
+                .createQuery("SELECT p FROM Producto p WHERE p.nombre = :nombre", Producto.class);
+        query.setParameter("nombre", nombre);
+        Producto producto = null;
+        if (!query.getResultList().isEmpty()) {
+            producto = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
     }
 
     @Override
-    public List<Producto> buscarTodosNative() {
-        Query myQuery = this.entityManager.createNativeQuery(
-                "SELECT * FROM productos p", Producto.class);
-        return myQuery.getResultList();
+    public List<Producto> readAll() {
+        TypedQuery<Producto> query = this.entityManager.createQuery("SELECT p FROM Producto p", Producto.class);
+        return query.getResultList();
+    }
+
+    // Named
+    @Override
+    public Optional<Producto> readByNombreNamed(String nombre) {
+        TypedQuery<Producto> miQuery = this.entityManager.createNamedQuery("Producto.buscarPorNombre", Producto.class);
+        miQuery.setParameter("nombre", nombre);
+        Producto producto = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            producto = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public Optional<Producto> readByDescNamed(String descripcion) {
+        TypedQuery<Producto> miQuery = this.entityManager.createNamedQuery("Producto.buscarPorDescripcion", Producto.class);
+        miQuery.setParameter("descripcion", descripcion);
+        Producto producto = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            producto = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
     }
 }

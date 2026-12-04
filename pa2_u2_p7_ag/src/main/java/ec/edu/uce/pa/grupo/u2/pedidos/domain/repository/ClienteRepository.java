@@ -6,19 +6,21 @@ import java.util.Optional;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 
 public interface ClienteRepository {
-    void create(Cliente cliente);
 
-    Optional<Cliente> read(Integer id);
+    public void create(Cliente cliente);
 
-    Optional<Cliente> readByCorreo(String correo);
+    public Optional<Cliente> read(Integer id);
 
-    List<Cliente> readAll();
+    public void update(Cliente cliente);
 
-    void update(Cliente cliente);
+    public void delete(Integer id);
 
-    void delete(Integer id);
+    public Optional<Cliente> readByCorreo(String correo);
 
-    Optional<Cliente> readByCorreoNative(String correo);
+    public List<Cliente> readAll();
 
-    List<Cliente> buscarTodosNative();
+    // Named
+    public Optional<Cliente> readByCorreoNamed(String correo);
+
+    public Optional<Cliente> readByNombreNamed(String nombre);
 }

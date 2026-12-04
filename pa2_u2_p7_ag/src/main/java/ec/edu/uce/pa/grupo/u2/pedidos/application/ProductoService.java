@@ -20,7 +20,7 @@ public class ProductoService {
         this.productoRepository.create(producto);
     }
 
-    public Optional<Producto> buscarPorId(Integer id) {
+    public Optional<Producto> buscarPorID(Integer id) {
         return this.productoRepository.read(id);
     }
 
@@ -40,11 +40,12 @@ public class ProductoService {
         this.productoRepository.delete(id);
     }
 
-    public Optional<Producto> readByNombreNative(String nombre) {
-        return this.productoRepository.readByNombreNative(nombre);
+    // Named
+    public Optional<Producto> buscarPorNombreNamed(String nombre) {
+        return this.productoRepository.readByNombreNamed(nombre);
     }
 
-    public List<Producto> buscarTodosNative() {
-        return this.productoRepository.buscarTodosNative();
+    public Optional<Producto> buscarPorDescripcionNamed(String descripcion) {
+        return this.productoRepository.readByDescNamed(descripcion);
     }
 }

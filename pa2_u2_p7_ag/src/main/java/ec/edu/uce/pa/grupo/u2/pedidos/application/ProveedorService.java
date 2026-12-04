@@ -20,7 +20,7 @@ public class ProveedorService {
         this.proveedorRepository.create(proveedor);
     }
 
-    public Optional<Proveedor> buscarPorId(Integer id) {
+    public Optional<Proveedor> buscarPorID(Integer id) {
         return this.proveedorRepository.read(id);
     }
 
@@ -40,11 +40,12 @@ public class ProveedorService {
         this.proveedorRepository.delete(id);
     }
 
-    public Optional<Proveedor> readByNombreEmpresaNative(String nombreEmpresa) {
-        return this.proveedorRepository.readByNombreEmpresaNative(nombreEmpresa);
+    // Named
+    public Optional<Proveedor> buscarPorNombreEmpresaNamed(String nombreEmpresa) {
+        return this.proveedorRepository.readByNombreEmpresaNamed(nombreEmpresa);
     }
 
-    public List<Proveedor> buscarTodosNative() {
-        return this.proveedorRepository.buscarTodosNative();
+    public Optional<Proveedor> buscarPorCiudadNamed(String ciudad) {
+        return this.proveedorRepository.readByCiudadNamed(ciudad);
     }
 }

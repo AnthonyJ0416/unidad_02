@@ -6,19 +6,21 @@ import java.util.Optional;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Proveedor;
 
 public interface ProveedorRepository {
-    void create(Proveedor proveedor);
 
-    Optional<Proveedor> read(Integer id);
+    public void create(Proveedor proveedor);
 
-    Optional<Proveedor> readByNombreEmpresa(String nombreEmpresa);
+    public Optional<Proveedor> read(Integer id);
 
-    List<Proveedor> readAll();
+    public void update(Proveedor proveedor);
 
-    void update(Proveedor proveedor);
+    public void delete(Integer id);
 
-    void delete(Integer id);
+    public Optional<Proveedor> readByNombreEmpresa(String nombreEmpresa);
 
-    Optional<Proveedor> readByNombreEmpresaNative(String nombreEmpresa);
+    public List<Proveedor> readAll();
 
-    List<Proveedor> buscarTodosNative();
+    // Named
+    public Optional<Proveedor> readByNombreEmpresaNamed(String nombreEmpresa);
+
+    public Optional<Proveedor> readByCiudadNamed(String ciudad);
 }

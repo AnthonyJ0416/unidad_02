@@ -8,7 +8,6 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -19,7 +18,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public void create(Pedido pedido) {
-        this.entityManager.persist(pedido); // insert
+        this.entityManager.persist(pedido);
     }
 
     @Override
@@ -44,28 +43,39 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         TypedQuery<Pedido> query = this.entityManager
                 .createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
         query.setParameter("numeroVariable", numero);
-        return query.getResultStream().findFirst();
+        Pedido pedido = null;
+        if (!query.getResultList().isEmpty()) {
+            pedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
     }
 
     @Override
     public List<Pedido> readAll() {
-        TypedQuery<Pedido> query = this.entityManager
-                .createQuery("SELECT p FROM Pedido p", Pedido.class);
+        TypedQuery<Pedido> query = this.entityManager.createQuery("SELECT p FROM Pedido p", Pedido.class);
         return query.getResultList();
     }
 
+    // Named
     @Override
-    public Optional<Pedido> readByNumberNative(String numero) {
-        Query myQuery = this.entityManager.createNativeQuery(
-                "SELECT * FROM pedidos p WHERE p.pedd_numero = :numero", Pedido.class);
-        myQuery.setParameter("numero", numero);
-        return myQuery.getResultStream().findFirst();
+    public Optional<Pedido> readByNumberNamed(String numero) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
+        miQuery.setParameter("numero", numero);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
     }
 
     @Override
-    public List<Pedido> buscarTodosNative() {
-        Query myQuery = this.entityManager.createNativeQuery(
-                "SELECT * FROM pedidos p", Pedido.class);
-        return myQuery.getResultList();
+    public Optional<Pedido> readByProductNamed(String producto) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProducto", Pedido.class);
+        miQuery.setParameter("producto", producto);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
     }
 }

@@ -20,7 +20,7 @@ public class FacturaService {
         this.facturaRepository.create(factura);
     }
 
-    public Optional<Factura> buscarPorId(Integer id) {
+    public Optional<Factura> buscarPorID(Integer id) {
         return this.facturaRepository.read(id);
     }
 
@@ -40,11 +40,12 @@ public class FacturaService {
         this.facturaRepository.delete(id);
     }
 
-    public Optional<Factura> readByNumeroFacturaNative(String numeroFactura) {
-        return this.facturaRepository.readByNumeroFacturaNative(numeroFactura);
+    // Named
+    public Optional<Factura> buscarPorNumeroFacturaNamed(String numeroFactura) {
+        return this.facturaRepository.readByNumeroFacturaNamed(numeroFactura);
     }
 
-    public List<Factura> buscarTodosNative() {
-        return this.facturaRepository.buscarTodosNative();
+    public Optional<Factura> buscarPorNombreVendedorNamed(String nombreVendedor) {
+        return this.facturaRepository.readByVendedorNamed(nombreVendedor);
     }
 }

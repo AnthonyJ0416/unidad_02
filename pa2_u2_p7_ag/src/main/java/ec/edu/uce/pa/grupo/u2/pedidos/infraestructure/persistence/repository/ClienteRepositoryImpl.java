@@ -8,7 +8,6 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -29,21 +28,6 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     }
 
     @Override
-    public Optional<Cliente> readByCorreo(String correo) {
-        TypedQuery<Cliente> query = this.entityManager
-                .createQuery("SELECT c FROM Cliente c WHERE c.correo = :correo", Cliente.class);
-        query.setParameter("correo", correo);
-        return query.getResultStream().findFirst();
-    }
-
-    @Override
-    public List<Cliente> readAll() {
-        TypedQuery<Cliente> query = this.entityManager
-                .createQuery("SELECT c FROM Cliente c", Cliente.class);
-        return query.getResultList();
-    }
-
-    @Override
     public void update(Cliente cliente) {
         this.entityManager.merge(cliente);
     }
@@ -54,18 +38,43 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     }
 
     @Override
-    public Optional<Cliente> readByCorreoNative(String correo) {
-        Query myQuery = this.entityManager.createNativeQuery(
-                "SELECT * FROM clientes c WHERE c.cli_correo = :correo", Cliente.class);
-        myQuery.setParameter("correo", correo);
-        return myQuery.getResultStream().findFirst();
+    public Optional<Cliente> readByCorreo(String correo) {
+        TypedQuery<Cliente> query = this.entityManager
+                .createQuery("SELECT c FROM Cliente c WHERE c.correo = :correo", Cliente.class);
+        query.setParameter("correo", correo);
+        Cliente cliente = null;
+        if (!query.getResultList().isEmpty()) {
+            cliente = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(cliente);
     }
 
     @Override
-    @SuppressWarnings("unchecked")
-    public List<Cliente> buscarTodosNative() {
-        Query myQuery = this.entityManager.createNativeQuery(
-                "SELECT * FROM clientes c", Cliente.class);
-        return myQuery.getResultList();
+    public List<Cliente> readAll() {
+        TypedQuery<Cliente> query = this.entityManager.createQuery("SELECT c FROM Cliente c", Cliente.class);
+        return query.getResultList();
+    }
+
+    // Named
+    @Override
+    public Optional<Cliente> readByCorreoNamed(String correo) {
+        TypedQuery<Cliente> miQuery = this.entityManager.createNamedQuery("Cliente.buscarPorCorreo", Cliente.class);
+        miQuery.setParameter("correo", correo);
+        Cliente cliente = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            cliente = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public Optional<Cliente> readByNombreNamed(String nombre) {
+        TypedQuery<Cliente> miQuery = this.entityManager.createNamedQuery("Cliente.buscarPorNombre", Cliente.class);
+        miQuery.setParameter("nombre", nombre);
+        Cliente cliente = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            cliente = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(cliente);
     }
 }

@@ -6,19 +6,21 @@ import java.util.Optional;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
 
 public interface FacturaRepository {
-    void create(Factura factura);
 
-    Optional<Factura> read(Integer id);
+    public void create(Factura factura);
 
-    Optional<Factura> readByNumeroFactura(String numeroFactura);
+    public Optional<Factura> read(Integer id);
 
-    List<Factura> readAll();
+    public void update(Factura factura);
 
-    void update(Factura factura);
+    public void delete(Integer id);
 
-    void delete(Integer id);
+    public Optional<Factura> readByNumeroFactura(String numeroFactura);
 
-    Optional<Factura> readByNumeroFacturaNative(String numeroFactura);
+    public List<Factura> readAll();
 
-    List<Factura> buscarTodosNative();
+    // Named
+    public Optional<Factura> readByNumeroFacturaNamed(String numeroFactura);
+
+    public Optional<Factura> readByVendedorNamed(String nombreVendedor);
 }

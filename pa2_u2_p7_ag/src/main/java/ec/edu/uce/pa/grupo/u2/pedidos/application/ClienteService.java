@@ -20,7 +20,7 @@ public class ClienteService {
         this.clienteRepository.create(cliente);
     }
 
-    public Optional<Cliente> buscarPorId(Integer id) {
+    public Optional<Cliente> buscarPorID(Integer id) {
         return this.clienteRepository.read(id);
     }
 
@@ -40,11 +40,12 @@ public class ClienteService {
         this.clienteRepository.delete(id);
     }
 
-    public Optional<Cliente> readByCorreoNative(String correo) {
-        return this.clienteRepository.readByCorreoNative(correo);
+    // Named
+    public Optional<Cliente> buscarPorCorreoNamed(String correo) {
+        return this.clienteRepository.readByCorreoNamed(correo);
     }
 
-    public List<Cliente> buscarTodosNative() {
-        return this.clienteRepository.buscarTodosNative();
+    public Optional<Cliente> buscarPorNombreNamed(String nombre) {
+        return this.clienteRepository.readByNombreNamed(nombre);
     }
 }

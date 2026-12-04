@@ -20,16 +20,8 @@ public class PedidoService {
         this.pedidoRepository.create(pedido);
     }
 
-    public Optional<Pedido> buscarPorId(Integer id) {
+    public Optional<Pedido> buscarPorID(Integer id) {
         return this.pedidoRepository.read(id);
-    }
-
-    public void eliminar(Integer id) {
-        this.pedidoRepository.delete(id);
-    }
-
-    public void actualizar(Pedido pedido) {
-        this.pedidoRepository.update(pedido);
     }
 
     public Optional<Pedido> buscarPorNumero(String numero) {
@@ -40,11 +32,20 @@ public class PedidoService {
         return this.pedidoRepository.readAll();
     }
 
-    public Optional<Pedido> readByNumberNative(String numero) {
-        return this.pedidoRepository.readByNumberNative(numero);
+    public void actualizar(Pedido pedido) {
+        this.pedidoRepository.update(pedido);
     }
 
-    public List<Pedido> buscarTodosNative() {
-        return this.pedidoRepository.buscarTodosNative();
+    public void eliminar(Integer id) {
+        this.pedidoRepository.delete(id);
+    }
+
+    // Named
+    public Optional<Pedido> buscarPorNumeroNamed(String numero) {
+        return this.pedidoRepository.readByNumberNamed(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamed(String producto) {
+        return this.pedidoRepository.readByProductNamed(producto);
     }
 }

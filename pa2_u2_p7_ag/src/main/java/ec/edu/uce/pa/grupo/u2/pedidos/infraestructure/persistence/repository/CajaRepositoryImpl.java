@@ -8,7 +8,6 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.CajaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -29,21 +28,6 @@ public class CajaRepositoryImpl implements CajaRepository {
     }
 
     @Override
-    public Optional<Caja> readByNumero(String numero) {
-        TypedQuery<Caja> query = this.entityManager
-                .createQuery("SELECT c FROM Caja c WHERE c.numero = :numero", Caja.class);
-        query.setParameter("numero", numero);
-        return query.getResultStream().findFirst();
-    }
-
-    @Override
-    public List<Caja> readAll() {
-        TypedQuery<Caja> query = this.entityManager
-                .createQuery("SELECT c FROM Caja c", Caja.class);
-        return query.getResultList();
-    }
-
-    @Override
     public void update(Caja caja) {
         this.entityManager.merge(caja);
     }
@@ -54,18 +38,43 @@ public class CajaRepositoryImpl implements CajaRepository {
     }
 
     @Override
-    public Optional<Caja> readByNumeroNative(String numero) {
-        Query myQuery = this.entityManager.createNativeQuery(
-                "SELECT * FROM cajas c WHERE c.caja_numero = :numero", Caja.class);
-        myQuery.setParameter("numero", numero);
-        return myQuery.getResultStream().findFirst();
+    public Optional<Caja> readByNumero(String numero) {
+        TypedQuery<Caja> query = this.entityManager
+                .createQuery("SELECT c FROM Caja c WHERE c.numero = :numero", Caja.class);
+        query.setParameter("numero", numero);
+        Caja caja = null;
+        if (!query.getResultList().isEmpty()) {
+            caja = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(caja);
     }
 
     @Override
-    @SuppressWarnings("unchecked")
-    public List<Caja> buscarTodosNative() {
-        Query myQuery = this.entityManager.createNativeQuery(
-                "SELECT * FROM cajas c", Caja.class);
-        return myQuery.getResultList();
+    public List<Caja> readAll() {
+        TypedQuery<Caja> query = this.entityManager.createQuery("SELECT c FROM Caja c", Caja.class);
+        return query.getResultList();
+    }
+
+    // Named
+    @Override
+    public Optional<Caja> readByNumeroNamed(String numero) {
+        TypedQuery<Caja> miQuery = this.entityManager.createNamedQuery("Caja.buscarPorNumero", Caja.class);
+        miQuery.setParameter("numero", numero);
+        Caja caja = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            caja = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(caja);
+    }
+
+    @Override
+    public Optional<Caja> readByEstadoNamed(boolean isAbierta) {
+        TypedQuery<Caja> miQuery = this.entityManager.createNamedQuery("Caja.buscarPorEstado", Caja.class);
+        miQuery.setParameter("isAbierta", isAbierta);
+        Caja caja = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            caja = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(caja);
     }
 }

@@ -20,7 +20,7 @@ public class CajaService {
         this.cajaRepository.create(caja);
     }
 
-    public Optional<Caja> buscarPorId(Integer id) {
+    public Optional<Caja> buscarPorID(Integer id) {
         return this.cajaRepository.read(id);
     }
 
@@ -40,11 +40,12 @@ public class CajaService {
         this.cajaRepository.delete(id);
     }
 
-    public Optional<Caja> readByNumeroNative(String numero) {
-        return this.cajaRepository.readByNumeroNative(numero);
+    // Named
+    public Optional<Caja> buscarPorNumeroNamed(String numero) {
+        return this.cajaRepository.readByNumeroNamed(numero);
     }
 
-    public List<Caja> buscarTodosNative() {
-        return this.cajaRepository.buscarTodosNative();
+    public Optional<Caja> buscarPorEstadoNamed(boolean isAbierta) {
+        return this.cajaRepository.readByEstadoNamed(isAbierta);
     }
 }

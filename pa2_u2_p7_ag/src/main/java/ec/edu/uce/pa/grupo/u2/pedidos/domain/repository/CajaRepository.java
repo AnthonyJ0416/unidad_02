@@ -6,19 +6,21 @@ import java.util.Optional;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Caja;
 
 public interface CajaRepository {
-    void create(Caja caja);
 
-    Optional<Caja> read(Integer id);
+    public void create(Caja caja);
 
-    Optional<Caja> readByNumero(String numero);
+    public Optional<Caja> read(Integer id);
 
-    List<Caja> readAll();
+    public void update(Caja caja);
 
-    void update(Caja caja);
+    public void delete(Integer id);
 
-    void delete(Integer id);
+    public Optional<Caja> readByNumero(String numero);
 
-    Optional<Caja> readByNumeroNative(String numero);
+    public List<Caja> readAll();
 
-    List<Caja> buscarTodosNative();
+    // Named
+    public Optional<Caja> readByNumeroNamed(String numero);
+
+    public Optional<Caja> readByEstadoNamed(boolean isAbierta);
 }
