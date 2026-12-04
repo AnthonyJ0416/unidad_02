@@ -45,66 +45,132 @@ public class Main implements QuarkusApplication {
 
     @Override
     public int run(String... args) throws Exception {
-        System.out.println("hELLO QUARKUS !");
+        System.out.println("HELLO QUARKUS!");
 
+        // // crud pedido
         Pedido pedido = new Pedido();
-        pedido.setProducto("laptop ");
+        pedido.setProducto("Laptop");
         pedido.setPrecio(100.0);
         pedido.setFecha(LocalDateTime.now());
         this.pedidoService.guardar(pedido);
 
-        // Read (buscar)
-        this.pedidoService.buscarPorId(2);
-        System.out.println("Pedido encontrado: " + pedido);
-
-        // Update
+        Pedido pedidoBuscado = this.pedidoService.buscarPorId(pedido.getId());
+        System.out.println("Pedido encontrado: " + pedidoBuscado);
 
         pedido.setPrecio(200.0);
         this.pedidoService.actualizar(pedido);
 
-        Pedido pedido2 = this.pedidoService.buscarPorId(2);
-        System.out.println("Pedido actualizado:" + pedido2);
+        Pedido pedidoActualizado = this.pedidoService.buscarPorId(pedido.getId());
+        System.out.println("Pedido actualizado: " + pedidoActualizado);
 
-        // Delete
-        this.pedidoService.eliminar(2);
-        /*
-         * 
-         * Caja caja = new Caja();
-         * caja.setAbierta(false);
-         * caja.setNumeroCaja("01");
-         * caja.setSaldoInicial(100);
-         * caja.setSaldoActual(500);
-         * this.cajaService.guardar(caja);
-         * 
-         * Factura factura = new Factura();
-         * factura.setNombreVendedor("Carlos Pérez");
-         * factura.setNumeroFactura("FAC-001");
-         * factura.setTotal(150.75);
-         * factura.setFecha("2026-11-23");
-         * this.facturaService.guardar(factura);
-         * 
-         * Cliente cliente = new Cliente();
-         * cliente.setNombre("Ana Gómez");
-         * cliente.setCorreo("ana.gomez@correo.com");
-         * cliente.setTelefono("0991234567");
-         * cliente.setDireccion("Av. Amazonas y Patria");
-         * this.clienteService.guardar(cliente);
-         * 
-         * Producto producto = new Producto();
-         * producto.setNombre("Mouse inalámbrico");
-         * producto.setPrecio(25.50);
-         * producto.setDescripcion("Mouse óptico ergonómico");
-         * producto.setStock(50);
-         * this.productoService.guardar(producto);
-         * 
-         * Proveedor proveedor = new Proveedor();
-         * proveedor.setNombreEmpresa("TechDistribuciones S.A.");
-         * proveedor.setContacto("Luis Morales");
-         * proveedor.setTelefono("022345678");
-         * proveedor.setCiudad("Quito");
-         * this.proveedorService.guardar(proveedor);
-         */
+        this.pedidoService.eliminar(pedido.getId());
+        System.out.println("Pedido eliminado con ID: " + pedido.getId());
+
+        // // crud caja
+        Caja caja = new Caja();
+        caja.setAbierta(false);
+        caja.setNumeroCaja("01");
+        caja.setSaldoInicial(100.0);
+        caja.setSaldoActual(500.0);
+        this.cajaService.guardar(caja);
+
+        Caja cajaBuscada = this.cajaService.buscarPorId(caja.getId());
+        System.out.println("Caja encontrada: " + cajaBuscada);
+
+        caja.setAbierta(true);
+        caja.setSaldoActual(750.0);
+        this.cajaService.actualizar(caja);
+
+        Caja cajaActualizada = this.cajaService.buscarPorId(caja.getId());
+        System.out.println("Caja actualizada: " + cajaActualizada);
+
+        this.cajaService.eliminar(caja.getId());
+        System.out.println("Caja eliminada con ID: " + caja.getId());
+
+        // crud factura
+        Factura factura = new Factura();
+        factura.setNombreVendedor("Carlos Pérez");
+        factura.setNumeroFactura("FAC-001");
+        factura.setTotal(150.75);
+        factura.setFecha("2026-11-23");
+        this.facturaService.guardar(factura);
+
+        Factura facturaBuscada = this.facturaService.buscarPorId(factura.getId());
+        System.out.println("Factura encontrada: " + facturaBuscada);
+
+        factura.setTotal(180.00);
+        factura.setNombreVendedor("Carlos Pérez M.");
+        this.facturaService.actualizar(factura);
+
+        Factura facturaActualizada = this.facturaService.buscarPorId(factura.getId());
+        System.out.println("Factura actualizada: " + facturaActualizada);
+
+        this.facturaService.eliminar(factura.getId());
+        System.out.println("Factura eliminada con ID: " + factura.getId());
+
+        // crud cliente
+        Cliente cliente = new Cliente();
+        cliente.setNombre("Ana Peralta");
+        cliente.setCorreo("ana@correo.com");
+        cliente.setTelefono("0991234567");
+        cliente.setDireccion("Av. Amazonas");
+        this.clienteService.guardar(cliente);
+
+        Cliente clienteBuscado = this.clienteService.buscarPorId(cliente.getId());
+        System.out.println("Cliente encontrado: " + clienteBuscado);
+
+        cliente.setTelefono("0987654321");
+        cliente.setDireccion("Av. Shyris");
+        this.clienteService.actualizar(cliente);
+
+        Cliente clienteActualizado = this.clienteService.buscarPorId(cliente.getId());
+        System.out.println("Cliente actualizado: " + clienteActualizado);
+
+        this.clienteService.eliminar(cliente.getId());
+        System.out.println("Cliente eliminado con ID: " + cliente.getId());
+
+        // // crud producto
+        Producto producto = new Producto();
+        producto.setNombre("Mouse inalámbrico");
+        producto.setPrecio(25.50);
+        producto.setDescripcion("Mouse óptico");
+        producto.setStock(50);
+        this.productoService.guardar(producto);
+
+        Producto productoBuscado = this.productoService.buscarPorId(producto.getId());
+        System.out.println("Producto encontrado: " + productoBuscado);
+
+        producto.setPrecio(29.90);
+        producto.setStock(40);
+        this.productoService.actualizar(producto);
+
+        Producto productoActualizado = this.productoService.buscarPorId(producto.getId());
+        System.out.println("Producto actualizado: " + productoActualizado);
+
+        this.productoService.eliminar(producto.getId());
+        System.out.println("Producto eliminado con ID: " + producto.getId());
+
+        // crud proveedor
+        Proveedor proveedor = new Proveedor();
+        proveedor.setNombreEmpresa("Distribuciones Paquito S.A.");
+        proveedor.setContacto("Luis Morales");
+        proveedor.setTelefono("02222222");
+        proveedor.setCiudad("Quito");
+        this.proveedorService.guardar(proveedor);
+
+        Proveedor proveedorBuscado = this.proveedorService.buscarPorId(proveedor.getId());
+        System.out.println("Proveedor encontrado: " + proveedorBuscado);
+
+        proveedor.setTelefono("02333333");
+        proveedor.setCiudad("Guayaquil");
+        this.proveedorService.actualizar(proveedor);
+
+        Proveedor proveedorActualizado = this.proveedorService.buscarPorId(proveedor.getId());
+        System.out.println("Proveedor actualizado: " + proveedorActualizado);
+
+        this.proveedorService.eliminar(proveedor.getId());
+        System.out.println("Proveedor eliminado con ID: " + proveedor.getId());
+
         return 0;
     }
-
 }
