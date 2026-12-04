@@ -1,32 +1,42 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Proveedor;
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProveedorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
-@Transactional 
+@Transactional
 public class ProveedorService {
-   @Inject
+
+    @Inject
     private ProveedorRepository proveedorRepository;
 
     public void guardar(Proveedor proveedor) {
         this.proveedorRepository.create(proveedor);
     }
 
-    public Proveedor buscarPorId(Integer id) {
+    public Optional<Proveedor> buscarPorId(Integer id) {
         return this.proveedorRepository.read(id);
     }
 
-    public void eliminar(Integer id) {
-        this.proveedorRepository.delete(id);
+    public Optional<Proveedor> buscarPorNombreEmpresa(String nombreEmpresa) {
+        return this.proveedorRepository.readByNombreEmpresa(nombreEmpresa);
+    }
+
+    public List<Proveedor> listarTodos() {
+        return this.proveedorRepository.readAll();
     }
 
     public void actualizar(Proveedor proveedor) {
         this.proveedorRepository.update(proveedor);
+    }
+
+    public void eliminar(Integer id) {
+        this.proveedorRepository.delete(id);
     }
 }

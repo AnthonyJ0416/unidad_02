@@ -1,19 +1,20 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Caja;
 
-
 public interface CajaRepository {
-    // Create
-    public void create(Caja caja);
+    void create(Caja caja);
 
-    // Read por id
-    public Caja read(Integer id);
+    Optional<Caja> read(Integer id);
 
-    // Update
-    public void update(Caja caja);
+    Optional<Caja> readByNumero(String numero);
 
-    // Delete
-    public void delete(Integer id);
+    List<Caja> readAll();
 
+    void update(Caja caja);
+
+    void delete(Integer id);
 }

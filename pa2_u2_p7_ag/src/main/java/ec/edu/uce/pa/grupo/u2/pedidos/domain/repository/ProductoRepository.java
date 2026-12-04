@@ -1,18 +1,20 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Proveedor;
 
 public interface ProductoRepository {
-// Create
-    public void create(Producto producto);
+    void create(Producto producto);
 
-    // Read por id
-    public Producto read(Integer id);
+    Optional<Producto> read(Integer id);
 
-    // Update
-    public void update(Producto producto);
+    Optional<Producto> readByNombre(String nombre);
 
-    // Delete
-    public void delete(Integer id);
+    List<Producto> readAll();
+
+    void update(Producto producto);
+
+    void delete(Integer id);
 }

@@ -11,17 +11,22 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "productos")
 public class Producto {
+
     @Id
     @SequenceGenerator(name = "producto_seq", sequenceName = "producto_seq_db", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "producto_seq")
     @Column(name = "prod_id")
     private Integer id;
+
     @Column(name = "prod_nombre")
     private String nombre;
+
     @Column(name = "prod_precio")
     private double precio;
+
     @Column(name = "prod_descripcion")
     private String descripcion;
+
     @Column(name = "prod_stock")
     private int stock;
 
@@ -65,4 +70,8 @@ public class Producto {
         this.stock = stock;
     }
 
+    @Override
+    public String toString() {
+        return "Producto [id=" + id + ", nombre=" + nombre + ", precio=" + precio + ", stock=" + stock + "]";
+    }
 }

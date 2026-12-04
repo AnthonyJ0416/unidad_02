@@ -1,31 +1,42 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Caja;
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.CajaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
-@Transactional 
+@Transactional
 public class CajaService {
-   @Inject
+
+    @Inject
     private CajaRepository cajaRepository;
 
     public void guardar(Caja caja) {
         this.cajaRepository.create(caja);
     }
 
-    public Caja buscarPorId(Integer id) {
+    public Optional<Caja> buscarPorId(Integer id) {
         return this.cajaRepository.read(id);
     }
 
-    public void eliminar(Integer id) {
-        this.cajaRepository.delete(id);
+    public Optional<Caja> buscarPorNumero(String numero) {
+        return this.cajaRepository.readByNumero(numero);
+    }
+
+    public List<Caja> listarTodas() {
+        return this.cajaRepository.readAll();
     }
 
     public void actualizar(Caja caja) {
         this.cajaRepository.update(caja);
+    }
+
+    public void eliminar(Integer id) {
+        this.cajaRepository.delete(id);
     }
 }

@@ -1,17 +1,20 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 
 public interface ClienteRepository {
-    // Create
-    public void create(Cliente cliente);
+    void create(Cliente cliente);
 
-    // Read por id
-    public Cliente read(Integer id);
+    Optional<Cliente> read(Integer id);
 
-    // Update
-    public void update(Cliente cliente);
+    Optional<Cliente> readByCorreo(String correo);
 
-    // Delete
-    public void delete(Integer id);
+    List<Cliente> readAll();
+
+    void update(Cliente cliente);
+
+    void delete(Integer id);
 }

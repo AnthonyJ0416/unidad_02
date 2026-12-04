@@ -1,37 +1,54 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Proveedor;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProveedorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class ProveedorRepositoryImpl implements ProveedorRepository {
+
     @Inject
     private EntityManager entityManager;
 
     @Override
     public void create(Proveedor proveedor) {
-        this.entityManager.persist(proveedor); // insert
+        this.entityManager.persist(proveedor);
     }
 
     @Override
-    public Proveedor read(Integer id) {
-        return this.entityManager.find(Proveedor.class, id);
+    public Optional<Proveedor> read(Integer id) {
+        Proveedor proveedor = this.entityManager.find(Proveedor.class, id);
+        return Optional.ofNullable(proveedor);
+    }
+
+    @Override
+    public Optional<Proveedor> readByNombreEmpresa(String nombreEmpresa) {
+        TypedQuery<Proveedor> query = this.entityManager
+                .createQuery("SELECT p FROM Proveedor p WHERE p.nombreEmpresa = :nombreEmpresa", Proveedor.class);
+        query.setParameter("nombreEmpresa", nombreEmpresa);
+        return query.getResultStream().findFirst();
+    }
+
+    @Override
+    public List<Proveedor> readAll() {
+        return this.entityManager
+                .createQuery("SELECT p FROM Proveedor p ORDER BY p.id", Proveedor.class)
+                .getResultList();
     }
 
     @Override
     public void update(Proveedor proveedor) {
         this.entityManager.merge(proveedor);
-
     }
 
     @Override
     public void delete(Integer id) {
-        Proveedor proveedor = this.read(id);
-        this.entityManager.remove(proveedor);
-
+        this.read(id).ifPresent(this.entityManager::remove);
     }
 }

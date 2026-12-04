@@ -1,37 +1,54 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
-@ApplicationScoped 
-public class FacturaRepositoryImpl implements  FacturaRepository{
-@Inject
+@ApplicationScoped
+public class FacturaRepositoryImpl implements FacturaRepository {
+
+    @Inject
     private EntityManager entityManager;
 
     @Override
     public void create(Factura factura) {
-        this.entityManager.persist(factura); // insert
+        this.entityManager.persist(factura);
     }
 
     @Override
-    public Factura read(Integer id) {
-        return this.entityManager.find(Factura.class, id);
+    public Optional<Factura> read(Integer id) {
+        Factura factura = this.entityManager.find(Factura.class, id);
+        return Optional.ofNullable(factura);
+    }
+
+    @Override
+    public Optional<Factura> readByNumeroFactura(String numeroFactura) {
+        TypedQuery<Factura> query = this.entityManager
+                .createQuery("SELECT f FROM Factura f WHERE f.numeroFactura = :numeroFactura", Factura.class);
+        query.setParameter("numeroFactura", numeroFactura);
+        return query.getResultStream().findFirst();
+    }
+
+    @Override
+    public List<Factura> readAll() {
+        return this.entityManager
+                .createQuery("SELECT f FROM Factura f ORDER BY f.id", Factura.class)
+                .getResultList();
     }
 
     @Override
     public void update(Factura factura) {
         this.entityManager.merge(factura);
-
     }
 
     @Override
     public void delete(Integer id) {
-        Factura factura= this.read(id);
-        this.entityManager.remove(factura);
-
+        this.read(id).ifPresent(this.entityManager::remove);
     }
 }

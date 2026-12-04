@@ -15,14 +15,18 @@ public class Factura {
     @Id
     @SequenceGenerator(name = "factura_seq", sequenceName = "factura_seq_db", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "factura_seq")
-    @Column(name = "fact_id") // nombre de la columna de la base de datos
+    @Column(name = "fact_id")
     private Integer id;
+
     @Column(name = "fact_nombreVendedor")
     private String nombreVendedor;
+
     @Column(name = "fact_numFactura")
     private String numeroFactura;
+
     @Column(name = "fact_total")
     private double total;
+
     @Column(name = "fact_fecha")
     private String fecha;
 
@@ -66,4 +70,8 @@ public class Factura {
         this.fecha = fecha;
     }
 
+    @Override
+    public String toString() {
+        return "Factura [id=" + id + ", numeroFactura=" + numeroFactura + ", total=" + total + "]";
+    }
 }

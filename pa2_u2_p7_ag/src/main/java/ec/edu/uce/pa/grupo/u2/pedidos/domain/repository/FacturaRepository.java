@@ -1,19 +1,20 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Proveedor;
 
 public interface FacturaRepository {
-// Create
-    public void create(Factura Factura);
+    void create(Factura factura);
 
-    // Read por id
-    public Factura read(Integer id);
+    Optional<Factura> read(Integer id);
 
-    // Update
-    public void update(Factura factura);
+    Optional<Factura> readByNumeroFactura(String numeroFactura);
 
-    // Delete
-    public void delete(Integer id);
+    List<Factura> readAll();
+
+    void update(Factura factura);
+
+    void delete(Integer id);
 }
