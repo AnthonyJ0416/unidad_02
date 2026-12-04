@@ -28,7 +28,7 @@ public class FacturaService {
         return this.facturaRepository.readByNumeroFactura(numeroFactura);
     }
 
-    public List<Factura> listarTodas() {
+    public List<Factura> readAll() {
         return this.facturaRepository.readAll();
     }
 
@@ -38,5 +38,13 @@ public class FacturaService {
 
     public void eliminar(Integer id) {
         this.facturaRepository.delete(id);
+    }
+
+    public Optional<Factura> readByNumeroFacturaNative(String numeroFactura) {
+        return this.facturaRepository.readByNumeroFacturaNative(numeroFactura);
+    }
+
+    public List<Factura> buscarTodosNative() {
+        return this.facturaRepository.buscarTodosNative();
     }
 }

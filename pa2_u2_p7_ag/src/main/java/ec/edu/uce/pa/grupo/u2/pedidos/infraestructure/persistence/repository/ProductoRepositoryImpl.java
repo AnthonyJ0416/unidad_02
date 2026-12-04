@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -37,9 +38,9 @@ public class ProductoRepositoryImpl implements ProductoRepository {
 
     @Override
     public List<Producto> readAll() {
-        return this.entityManager
-                .createQuery("SELECT p FROM Producto p ORDER BY p.id", Producto.class)
-                .getResultList();
+        TypedQuery<Producto> query = this.entityManager
+                .createQuery("SELECT p FROM Producto p", Producto.class);
+        return query.getResultList();
     }
 
     @Override
@@ -50,5 +51,20 @@ public class ProductoRepositoryImpl implements ProductoRepository {
     @Override
     public void delete(Integer id) {
         this.read(id).ifPresent(this.entityManager::remove);
+    }
+
+    @Override
+    public Optional<Producto> readByNombreNative(String nombre) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM productos p WHERE p.prod_nombre = :nombre", Producto.class);
+        myQuery.setParameter("nombre", nombre);
+        return myQuery.getResultStream().findFirst();
+    }
+
+    @Override
+    public List<Producto> buscarTodosNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM productos p", Producto.class);
+        return myQuery.getResultList();
     }
 }

@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProveedorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -37,9 +38,9 @@ public class ProveedorRepositoryImpl implements ProveedorRepository {
 
     @Override
     public List<Proveedor> readAll() {
-        return this.entityManager
-                .createQuery("SELECT p FROM Proveedor p ORDER BY p.id", Proveedor.class)
-                .getResultList();
+        TypedQuery<Proveedor> query = this.entityManager
+                .createQuery("SELECT p FROM Proveedor p", Proveedor.class);
+        return query.getResultList();
     }
 
     @Override
@@ -50,5 +51,20 @@ public class ProveedorRepositoryImpl implements ProveedorRepository {
     @Override
     public void delete(Integer id) {
         this.read(id).ifPresent(this.entityManager::remove);
+    }
+
+    @Override
+    public Optional<Proveedor> readByNombreEmpresaNative(String nombreEmpresa) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM proveedores p WHERE p.prove_nombreEmpresa = :nombreEmpresa", Proveedor.class);
+        myQuery.setParameter("nombreEmpresa", nombreEmpresa);
+        return myQuery.getResultStream().findFirst();
+    }
+
+    @Override
+    public List<Proveedor> buscarTodosNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM proveedores p", Proveedor.class);
+        return myQuery.getResultList();
     }
 }

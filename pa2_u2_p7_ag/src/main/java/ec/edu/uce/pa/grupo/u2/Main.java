@@ -49,7 +49,7 @@ public class Main implements QuarkusApplication {
     public int run(String... args) throws Exception {
         System.out.println("HELLO QUARKUS!");
 
-        // pedido
+        //pedido
         Optional<Pedido> pedido = this.pedidoService.buscarPorId(100);
         if (pedido.isPresent()) {
             System.out.println("Pedido encontrado: " + pedido.get());
@@ -58,7 +58,7 @@ public class Main implements QuarkusApplication {
         }
 
         Pedido pedidoN = new Pedido();
-        pedidoN.setProducto("Laptop");
+        pedidoN.setProducto("laptop");
         pedidoN.setPrecio(100.0);
         pedidoN.setFecha(LocalDateTime.now());
         pedidoN.setNumero("PED-0001");
@@ -67,15 +67,11 @@ public class Main implements QuarkusApplication {
         Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumero("PED-0001");
         if (pedidoByNumber.isPresent()) {
             System.out.println("Pedido encontrado por numero: " + pedidoByNumber.get());
-            Pedido pedidoAct = pedidoByNumber.get();
-            pedidoAct.setPrecio(150.0);
-            this.pedidoService.actualizar(pedidoAct);
-            System.out.println("Pedido actualizado: " + pedidoAct);
         } else {
             System.out.println("Pedido no encontrado por numero");
         }
 
-        // producto
+        //producto
         Optional<Producto> producto = this.productoService.buscarPorId(100);
         if (producto.isPresent()) {
             System.out.println("Producto encontrado: " + producto.get());
@@ -93,16 +89,11 @@ public class Main implements QuarkusApplication {
         Optional<Producto> productoByNombre = this.productoService.buscarPorNombre("Mouse Gamer");
         if (productoByNombre.isPresent()) {
             System.out.println("Producto encontrado por nombre: " + productoByNombre.get());
-            Producto productoAct = productoByNombre.get();
-            productoAct.setPrecio(49.90);
-            productoAct.setStock(20);
-            this.productoService.actualizar(productoAct);
-            System.out.println("Producto actualizado: " + productoAct);
         } else {
             System.out.println("Producto no encontrado por nombre");
         }
 
-        // proveedor
+        //proveedor
         Optional<Proveedor> proveedor = this.proveedorService.buscarPorId(100);
         if (proveedor.isPresent()) {
             System.out.println("Proveedor encontrado: " + proveedor.get());
@@ -120,15 +111,11 @@ public class Main implements QuarkusApplication {
         Optional<Proveedor> proveedorByEmpresa = this.proveedorService.buscarPorNombreEmpresa("TechSupply S.A.");
         if (proveedorByEmpresa.isPresent()) {
             System.out.println("Proveedor encontrado por empresa: " + proveedorByEmpresa.get());
-            Proveedor proveedorAct = proveedorByEmpresa.get();
-            proveedorAct.setCiudad("Guayaquil");
-            this.proveedorService.actualizar(proveedorAct);
-            System.out.println("Proveedor actualizado: " + proveedorAct);
         } else {
             System.out.println("Proveedor no encontrado por empresa");
         }
 
-        // caja
+        //caja
         Optional<Caja> caja = this.cajaService.buscarPorId(100);
         if (caja.isPresent()) {
             System.out.println("Caja encontrada: " + caja.get());
@@ -146,16 +133,11 @@ public class Main implements QuarkusApplication {
         Optional<Caja> cajaByNumero = this.cajaService.buscarPorNumero("CAJ-01");
         if (cajaByNumero.isPresent()) {
             System.out.println("Caja encontrada por numero: " + cajaByNumero.get());
-            Caja cajaAct = cajaByNumero.get();
-            cajaAct.setSaldoActual(320.0);
-            cajaAct.setAbierta(false);
-            this.cajaService.actualizar(cajaAct);
-            System.out.println("Caja actualizada: " + cajaAct);
         } else {
             System.out.println("Caja no encontrada por numero");
         }
 
-        // cliente
+        //cliente
         Optional<Cliente> cliente = this.clienteService.buscarPorId(100);
         if (cliente.isPresent()) {
             System.out.println("Cliente encontrado: " + cliente.get());
@@ -173,15 +155,11 @@ public class Main implements QuarkusApplication {
         Optional<Cliente> clienteByCorreo = this.clienteService.buscarPorCorreo("ana.gomez@correo.com");
         if (clienteByCorreo.isPresent()) {
             System.out.println("Cliente encontrado por correo: " + clienteByCorreo.get());
-            Cliente clienteAct = clienteByCorreo.get();
-            clienteAct.setTelefono("0990001122");
-            this.clienteService.actualizar(clienteAct);
-            System.out.println("Cliente actualizado: " + clienteAct);
         } else {
             System.out.println("Cliente no encontrado por correo");
         }
 
-        // factura
+        //factura
         Optional<Factura> factura = this.facturaService.buscarPorId(100);
         if (factura.isPresent()) {
             System.out.println("Factura encontrada: " + factura.get());
@@ -199,13 +177,28 @@ public class Main implements QuarkusApplication {
         Optional<Factura> facturaByNumero = this.facturaService.buscarPorNumeroFactura("FAC-0001");
         if (facturaByNumero.isPresent()) {
             System.out.println("Factura encontrada por numero: " + facturaByNumero.get());
-            Factura facturaAct = facturaByNumero.get();
-            facturaAct.setTotal(160.00);
-            this.facturaService.actualizar(facturaAct);
-            System.out.println("Factura actualizada: " + facturaAct);
         } else {
             System.out.println("Factura no encontrada por numero");
         }
+
+        //native
+        System.out.println("Pedido native por numero: " + this.pedidoService.readByNumberNative("PED-0001"));
+        System.out.println("Pedidos native: " + this.pedidoService.buscarTodosNative());
+
+        System.out.println("Producto native por nombre: " + this.productoService.readByNombreNative("Mouse Gamer"));
+        System.out.println("Productos native: " + this.productoService.buscarTodosNative());
+
+        System.out.println("Proveedor native por empresa: " + this.proveedorService.readByNombreEmpresaNative("Proveedor S.A."));
+        System.out.println("Proveedores native: " + this.proveedorService.buscarTodosNative());
+
+        System.out.println("Caja native por numero: " + this.cajaService.readByNumeroNative("CAJ-01"));
+        System.out.println("Cajas native: " + this.cajaService.buscarTodosNative());
+
+        System.out.println("Cliente native por correo: " + this.clienteService.readByCorreoNative("ana.gomez@correo.com"));
+        System.out.println("Clientes native: " + this.clienteService.buscarTodosNative());
+
+        System.out.println("Factura native por numero: " + this.facturaService.readByNumeroFacturaNative("FAC-0001"));
+        System.out.println("Facturas native: " + this.facturaService.buscarTodosNative());
 
         return 0;
     }

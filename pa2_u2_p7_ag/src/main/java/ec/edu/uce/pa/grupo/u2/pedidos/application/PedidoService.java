@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
@@ -11,6 +12,7 @@ import jakarta.transaction.Transactional;
 @ApplicationScoped
 @Transactional
 public class PedidoService {
+
     @Inject
     private PedidoRepository pedidoRepository;
 
@@ -30,8 +32,19 @@ public class PedidoService {
         this.pedidoRepository.update(pedido);
     }
 
-    
     public Optional<Pedido> buscarPorNumero(String numero) {
         return this.pedidoRepository.readByNumber(numero);
+    }
+
+    public List<Pedido> readAll() {
+        return this.pedidoRepository.readAll();
+    }
+
+    public Optional<Pedido> readByNumberNative(String numero) {
+        return this.pedidoRepository.readByNumberNative(numero);
+    }
+
+    public List<Pedido> buscarTodosNative() {
+        return this.pedidoRepository.buscarTodosNative();
     }
 }

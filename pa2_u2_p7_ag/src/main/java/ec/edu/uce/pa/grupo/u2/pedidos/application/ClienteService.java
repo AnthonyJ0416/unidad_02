@@ -28,7 +28,7 @@ public class ClienteService {
         return this.clienteRepository.readByCorreo(correo);
     }
 
-    public List<Cliente> listarTodos() {
+    public List<Cliente> readAll() {
         return this.clienteRepository.readAll();
     }
 
@@ -38,5 +38,13 @@ public class ClienteService {
 
     public void eliminar(Integer id) {
         this.clienteRepository.delete(id);
+    }
+
+    public Optional<Cliente> readByCorreoNative(String correo) {
+        return this.clienteRepository.readByCorreoNative(correo);
+    }
+
+    public List<Cliente> buscarTodosNative() {
+        return this.clienteRepository.buscarTodosNative();
     }
 }

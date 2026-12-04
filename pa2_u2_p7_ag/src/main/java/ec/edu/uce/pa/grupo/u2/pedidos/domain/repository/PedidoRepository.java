@@ -13,12 +13,17 @@ public interface PedidoRepository {
     public Optional<Pedido> read(Integer id);
 
     public Optional<Pedido> readByNumber(String numero);
-    
+
     public List<Pedido> readAll();
+
     // Update
     public void update(Pedido pedido);
 
     // Delete
     public void delete(Integer id);
 
+    // Native queries
+    public Optional<Pedido> readByNumberNative(String numero);
+
+    public List<Pedido> buscarTodosNative();
 }

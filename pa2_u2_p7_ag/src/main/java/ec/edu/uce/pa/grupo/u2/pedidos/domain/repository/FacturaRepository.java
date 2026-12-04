@@ -17,4 +17,8 @@ public interface FacturaRepository {
     void update(Factura factura);
 
     void delete(Integer id);
+
+    Optional<Factura> readByNumeroFacturaNative(String numeroFactura);
+
+    List<Factura> buscarTodosNative();
 }

@@ -17,4 +17,8 @@ public interface ProveedorRepository {
     void update(Proveedor proveedor);
 
     void delete(Integer id);
+
+    Optional<Proveedor> readByNombreEmpresaNative(String nombreEmpresa);
+
+    List<Proveedor> buscarTodosNative();
 }

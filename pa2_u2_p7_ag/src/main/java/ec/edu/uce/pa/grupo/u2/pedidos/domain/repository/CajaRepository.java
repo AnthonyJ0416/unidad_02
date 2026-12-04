@@ -17,4 +17,8 @@ public interface CajaRepository {
     void update(Caja caja);
 
     void delete(Integer id);
+
+    Optional<Caja> readByNumeroNative(String numero);
+
+    List<Caja> buscarTodosNative();
 }

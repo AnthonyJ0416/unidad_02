@@ -8,10 +8,12 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class PedidoRepositoryImpl implements PedidoRepository {
+
     @Inject
     private EntityManager entityManager;
 
@@ -29,27 +31,41 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     @Override
     public void update(Pedido pedido) {
         this.entityManager.merge(pedido);
-
     }
 
     @Override
     public void delete(Integer id) {
         Optional<Pedido> pedido = this.read(id);
         pedido.ifPresent(this.entityManager::remove);
-
     }
 
     @Override
     public Optional<Pedido> readByNumber(String numero) {
         TypedQuery<Pedido> query = this.entityManager
-                .createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable ", Pedido.class);
+                .createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
         query.setParameter("numeroVariable", numero);
-        return Optional.ofNullable(query.getSingleResult());
+        return query.getResultStream().findFirst();
     }
 
     @Override
     public List<Pedido> readAll() {
-        return null;
+        TypedQuery<Pedido> query = this.entityManager
+                .createQuery("SELECT p FROM Pedido p", Pedido.class);
+        return query.getResultList();
     }
 
+    @Override
+    public Optional<Pedido> readByNumberNative(String numero) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM pedidos p WHERE p.pedd_numero = :numero", Pedido.class);
+        myQuery.setParameter("numero", numero);
+        return myQuery.getResultStream().findFirst();
+    }
+
+    @Override
+    public List<Pedido> buscarTodosNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM pedidos p", Pedido.class);
+        return myQuery.getResultList();
+    }
 }

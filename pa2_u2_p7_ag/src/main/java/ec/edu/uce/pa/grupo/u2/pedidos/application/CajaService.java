@@ -28,7 +28,7 @@ public class CajaService {
         return this.cajaRepository.readByNumero(numero);
     }
 
-    public List<Caja> listarTodas() {
+    public List<Caja> readAll() {
         return this.cajaRepository.readAll();
     }
 
@@ -38,5 +38,13 @@ public class CajaService {
 
     public void eliminar(Integer id) {
         this.cajaRepository.delete(id);
+    }
+
+    public Optional<Caja> readByNumeroNative(String numero) {
+        return this.cajaRepository.readByNumeroNative(numero);
+    }
+
+    public List<Caja> buscarTodosNative() {
+        return this.cajaRepository.buscarTodosNative();
     }
 }

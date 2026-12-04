@@ -28,7 +28,7 @@ public class ProveedorService {
         return this.proveedorRepository.readByNombreEmpresa(nombreEmpresa);
     }
 
-    public List<Proveedor> listarTodos() {
+    public List<Proveedor> readAll() {
         return this.proveedorRepository.readAll();
     }
 
@@ -38,5 +38,13 @@ public class ProveedorService {
 
     public void eliminar(Integer id) {
         this.proveedorRepository.delete(id);
+    }
+
+    public Optional<Proveedor> readByNombreEmpresaNative(String nombreEmpresa) {
+        return this.proveedorRepository.readByNombreEmpresaNative(nombreEmpresa);
+    }
+
+    public List<Proveedor> buscarTodosNative() {
+        return this.proveedorRepository.buscarTodosNative();
     }
 }

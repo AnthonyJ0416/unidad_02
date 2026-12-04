@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -37,9 +38,9 @@ public class FacturaRepositoryImpl implements FacturaRepository {
 
     @Override
     public List<Factura> readAll() {
-        return this.entityManager
-                .createQuery("SELECT f FROM Factura f ORDER BY f.id", Factura.class)
-                .getResultList();
+        TypedQuery<Factura> query = this.entityManager
+                .createQuery("SELECT f FROM Factura f", Factura.class);
+        return query.getResultList();
     }
 
     @Override
@@ -50,5 +51,20 @@ public class FacturaRepositoryImpl implements FacturaRepository {
     @Override
     public void delete(Integer id) {
         this.read(id).ifPresent(this.entityManager::remove);
+    }
+
+    @Override
+    public Optional<Factura> readByNumeroFacturaNative(String numeroFactura) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM facturas f WHERE f.fact_numFactura = :numeroFactura", Factura.class);
+        myQuery.setParameter("numeroFactura", numeroFactura);
+        return myQuery.getResultStream().findFirst();
+    }
+
+    @Override
+    public List<Factura> buscarTodosNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM facturas f", Factura.class);
+        return myQuery.getResultList();
     }
 }

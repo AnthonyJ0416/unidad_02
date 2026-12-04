@@ -17,4 +17,8 @@ public interface ClienteRepository {
     void update(Cliente cliente);
 
     void delete(Integer id);
+
+    Optional<Cliente> readByCorreoNative(String correo);
+
+    List<Cliente> buscarTodosNative();
 }

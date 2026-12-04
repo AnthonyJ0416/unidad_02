@@ -28,7 +28,7 @@ public class ProductoService {
         return this.productoRepository.readByNombre(nombre);
     }
 
-    public List<Producto> listarTodos() {
+    public List<Producto> readAll() {
         return this.productoRepository.readAll();
     }
 
@@ -38,5 +38,13 @@ public class ProductoService {
 
     public void eliminar(Integer id) {
         this.productoRepository.delete(id);
+    }
+
+    public Optional<Producto> readByNombreNative(String nombre) {
+        return this.productoRepository.readByNombreNative(nombre);
+    }
+
+    public List<Producto> buscarTodosNative() {
+        return this.productoRepository.buscarTodosNative();
     }
 }

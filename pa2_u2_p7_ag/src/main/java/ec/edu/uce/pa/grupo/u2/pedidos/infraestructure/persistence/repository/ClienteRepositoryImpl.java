@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -37,9 +38,9 @@ public class ClienteRepositoryImpl implements ClienteRepository {
 
     @Override
     public List<Cliente> readAll() {
-        return this.entityManager
-                .createQuery("SELECT c FROM Cliente c ORDER BY c.id", Cliente.class)
-                .getResultList();
+        TypedQuery<Cliente> query = this.entityManager
+                .createQuery("SELECT c FROM Cliente c", Cliente.class);
+        return query.getResultList();
     }
 
     @Override
@@ -50,5 +51,21 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     @Override
     public void delete(Integer id) {
         this.read(id).ifPresent(this.entityManager::remove);
+    }
+
+    @Override
+    public Optional<Cliente> readByCorreoNative(String correo) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM clientes c WHERE c.cli_correo = :correo", Cliente.class);
+        myQuery.setParameter("correo", correo);
+        return myQuery.getResultStream().findFirst();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Cliente> buscarTodosNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM clientes c", Cliente.class);
+        return myQuery.getResultList();
     }
 }

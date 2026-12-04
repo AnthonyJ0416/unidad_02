@@ -17,4 +17,8 @@ public interface ProductoRepository {
     void update(Producto producto);
 
     void delete(Integer id);
+
+    Optional<Producto> readByNombreNative(String nombre);
+
+    List<Producto> buscarTodosNative();
 }
