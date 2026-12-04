@@ -1,5 +1,10 @@
-C:\Users\fing.labcom\Documents\avanzada_2\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\Main.java
-C:\Users\fing.labcom\Documents\avanzada_2\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\application\PedidoService.java
-C:\Users\fing.labcom\Documents\avanzada_2\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\domain\model\Pedido.java
-C:\Users\fing.labcom\Documents\avanzada_2\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\domain\repository\PedidoRepository.java
-C:\Users\fing.labcom\Documents\avanzada_2\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\infraestructure\persistence\repository\PedidoRepositoryImpl.java
+C:\Users\fing.labcom\Documents\p_av_2\unidad_02\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\Main.java
+C:\Users\fing.labcom\Documents\p_av_2\unidad_02\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\application\PedidoService.java
+C:\Users\fing.labcom\Documents\p_av_2\unidad_02\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\domain\model\Auditoria.java
+C:\Users\fing.labcom\Documents\p_av_2\unidad_02\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\domain\model\Pedido.java
+C:\Users\fing.labcom\Documents\p_av_2\unidad_02\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\domain\repository\AuditoriaRepository.java
+C:\Users\fing.labcom\Documents\p_av_2\unidad_02\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\domain\repository\PedidoRepository.java
+C:\Users\fing.labcom\Documents\p_av_2\unidad_02\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\infraestructure\interceptor\MedirTiempo.java
+C:\Users\fing.labcom\Documents\p_av_2\unidad_02\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\infraestructure\interceptor\MedirTiempoInterceptor.java
+C:\Users\fing.labcom\Documents\p_av_2\unidad_02\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\infraestructure\persistence\repository\AuditoriaRepositoryImpl.java
+C:\Users\fing.labcom\Documents\p_av_2\unidad_02\repasos_p_av_2\src\main\java\ec\edu\uce\pa\grupo\u2\pedidos\infraestructure\persistence\repository\PedidoRepositoryImpl.java
